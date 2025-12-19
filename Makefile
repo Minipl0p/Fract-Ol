@@ -20,7 +20,7 @@ SRCDIR := src
 INCDIR := header
 OBJDIR := obj
 LIBFTDIR := libft
-LIBXDIR := minilibx-linux
+LIBXDIR := mlx
 LIBFTNAME:= libft.a
 LIBXNAME:= libmlx.a
 LIBFT    := $(LIBFTDIR)/$(LIBFTNAME)
@@ -39,8 +39,8 @@ SRCS :=	src/main.c \
 OBJS := $(SRCS:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 
 # --- Commandes utiles --------------------------------------------------------
-LIBFTMAKE := $(MAKE) --no-print-directory -C $(LIBFTDIR)
-LIBXMAKE := $(MAKE) --no-print-directory -C $(LIBXDIR)
+LIBFTMAKE := $(MAKE) --no-print-directory -C $(LIBFTDIR) -j
+LIBXMAKE := $(MAKE) --no-print-directory -C $(LIBXDIR) -j
 RM      := rm -rf
 MKDIR   := mkdir -p
 
@@ -58,6 +58,7 @@ $(NAME): $(OBJS) $(LIB)
 libs:
 	@printf "$(BLUE)📦 Building library in $(LIBFTDIR)...$(NC)\n"
 	@$(LIBFTMAKE)
+	@test -d "$(LIBXDIR)" || git clone https://github.com/42paris/minilibx-linux.git mlx --depth=1
 	@printf "$(BLUE)📦 Building library in $(LIBXDIR)...$(NC)\n"
 	@$(LIBXMAKE)
 
@@ -69,10 +70,10 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c
 clean:
 	@printf "$(RED)🧹 Cleaning objects...$(NC)\n"
 	@$(RM) $(OBJDIR)
+	@$(RM) $(LIBXDIR)
 
 libclean:
 	@printf "$(RED)🧹 Cleaning lib in $(LIBDIR)...$(NC)\n"
-	@$(LIBXMAKE) clean
 	@$(LIBFTMAKE) clean
 
 fclean: clean libclean

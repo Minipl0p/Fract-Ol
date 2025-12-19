@@ -6,7 +6,7 @@
 /*   By: pchazalm <pchazalm@42angouleme.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 15:25:23 by pchazalm          #+#    #+#             */
-/*   Updated: 2025/12/19 09:55:41 by miniplop         ###   ########.fr       */
+/*   Updated: 2025/12/19 11:14:45 by pchazalm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 # include <math.h>
 
 # include "../libft/libft.h"
-# include "../minilibx-linux/mlx.h"
+# include "../mlx/mlx.h"
 
 # define WIDTH 1300
 # define HEIGHT 1300
